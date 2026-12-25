@@ -1,0 +1,28 @@
+{
+  "name": "كشافة أم النور - نظام الحضور والتقييم",
+  "short_name": "كشافة أم النور",
+  "description": "تطبيق كشافة أم النور لتسجيل الحضور بالـ QR والتقييمات ولوحة الصدارة وإدارة الأعضاء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#133D6D",
+  "theme_color": "#133D6D",
+  "categories": ["productivity", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

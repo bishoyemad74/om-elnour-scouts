@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="تطبيق كشافة أم النور لتسجيل الحضور بالباركود والتقييمات ولوحة الصدارة وإدارة الأعضاء" />
+  <meta name="theme-color" content="#133D6D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="كشافة أم النور" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>كشافة أم النور</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- Login View -->
+    <section id="view-login" class="login-screen" hidden>
+      <div class="login-hero">
+        <div class="login-emblem-wrap">
+          <img src="./icons/emblem-96.png" alt="شعار كشافة أم النور" class="login-emblem" />
+        </div>
+        <h1>كشافة أم النور</h1>
+        <p class="login-subtitle">نظام الحضور والتقييم وإدارة الفرق</p>
+      </div>
+
+      <div class="login-card">
+        <div id="mode-indicator-login" class="mode-banner mode-demo">
+          <span class="mode-dot"></span>
+          <span id="mode-banner-text">وضع التجربة المحلي — بيانات تجريبية آمنة</span>
+          <button type="button" class="link-btn" id="btn-open-settings-login">ربط الشيت</button>
+        </div>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="login-username">اسم المستخدم</label>
+            <input type="text" id="login-username" name="username" placeholder="مثال: admin" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="login-password">كلمة السر</label>
+            <div class="input-with-action">
+              <input type="password" id="login-password" name="password" placeholder="أدخل كلمة السر" autocomplete="current-password" required />
+              <button type="button" class="icon-inline-btn" id="btn-toggle-login-pwd" aria-label="إظهار أو إخفاء كلمة السر">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="login-error" class="form-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">تسجيل الدخول</button>
+        </form>
+
+        <div id="demo-credentials-box" class="demo-creds">
+          <div class="demo-creds-title">حسابات التجربة السريعة (اضغط للتعبئة):</div>
+          <div class="demo-creds-chips">
+            <button type="button" class="chip-btn" data-demo-user="admin" data-demo-pass="1234">آدمن (admin / 1234)</button>
+            <button type="button" class="chip-btn" data-demo-user="captain" data-demo-pass="1234">كابتن (captain / 1234)</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="install-hint-btn" id="btn-install-login" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        تثبيت التطبيق على شاشة التلفون
+      </button>
+    </section>
+
+    <!-- Main Authenticated Shell -->
+    <div id="view-main" class="main-shell" hidden>
+      <!-- Top App Bar -->
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img src="./icons/emblem-96.png" alt="كشافة أم النور" class="topbar-emblem" />
+          <div class="topbar-titles">
+            <span class="topbar-name">كشافة أم النور</span>
+            <span class="topbar-meta" id="topbar-meta">
+              <span class="conn-dot" id="conn-dot"></span>
+              <span id="conn-label">متصل</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="topbar-btn queue-pill" id="btn-sync-queue" hidden title="مزامنة العمليات المعلقة">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span id="queue-count">0</span>
+          </button>
+          <button type="button" class="topbar-btn" id="btn-refresh-all" aria-label="تحديث البيانات" title="تحديث البيانات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <button type="button" class="topbar-btn" id="btn-open-profile" aria-label="الحساب والإعدادات" title="الحساب والإعدادات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Subtle Mode Strip (only when in local demo mode or offline) -->
+      <div id="status-strip" class="status-strip" hidden>
+        <span id="status-strip-text"></span>
+        <button type="button" class="status-strip-btn" id="status-strip-action"></button>
+      </div>
+
+      <!-- Scrollable Tab Views -->
+      <main class="content-area" id="content-area">
+
+        <!-- TAB 1: Attendance -->
+        <section id="tab-attendance" class="tab-panel" hidden>
+          <div class="section-head">
+            <div>
+              <h2>تسجيل الحضور</h2>
+              <p class="section-sub">إدارة الجلسات الحية ومسح الكروت بالكاميرا</p>
+            </div>
+          </div>
+
+          <!-- Active Sessions Overview -->
+          <div id="live-sessions-banner" class="live-sessions-list"></div>
+
+          <!-- Team Segmented Switcher -->
+          <div class="segmented" role="tablist" aria-label="اختيار الفريق">
+            <button type="button" class="seg-btn active" data-att-team="الفريق الأول">الفريق الأول</button>
+            <button type="button" class="seg-btn" data-att-team="الفريق الثاني">الفريق الثاني</button>
+          </div>
+
+          <!-- Team Session Card -->
+          <div id="session-control-card" class="card session-card"></div>
+
+          <!-- Scan & Manual Input (visible when session active) -->
+          <div id="session-scan-area" hidden>
+            <div class="scan-actions-row">
+              <button type="button" class="btn btn-primary btn-lg scan-main-btn" id="btn-open-att-scanner">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                مسح كارت بالكاميرا
+              </button>
+            </div>
+
+            <form id="manual-att-form" class="card manual-box">
+              <label for="manual-att-code">أو تسجيل يدوي بالكود</label>
+              <div class="input-action-row">
+                <input type="text" id="manual-att-code" inputmode="numeric" placeholder="أدخل كود الكشاف..." autocomplete="off" />
+                <button type="submit" class="btn btn-secondary">تسجيل</button>
+              </div>
+              <div id="manual-att-preview" class="member-inline-preview" hidden></div>
+            </form>
+
+            <!-- Live Scanned Draft List -->
+            <div class="list-header">
+              <h3>الحاضرون المسجلون <span class="count-badge" id="draft-count-badge">0</span></h3>
+              <span class="list-hint" id="draft-team-hint"></span>
+            </div>
+            <div id="draft-scans-list" class="items-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Evaluations -->
+        <section id="tab-evaluations" class="tab-panel" hidden>
+          <div class="section-head">
+            <div>
+              <h2>التقييمات والأنشطة</h2>
+              <p class="section-sub">إضافة درجات السلوك والزي والمهارات والخدمة</p>
+            </div>
+          </div>
+
+          <form id="eval-form" class="card form-card">
+            <div class="field">
+              <label for="eval-code">كود الكشاف</label>
+              <div class="input-action-row">
+                <input type="text" id="eval-code" inputmode="numeric" placeholder="أدخل الكود أو امسح الكارت" autocomplete="off" required />
+                <button type="button" class="btn btn-icon-labeled" id="btn-scan-eval-qr" title="مسح بالكاميرا">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/></svg>
+                </button>
+              </div>
+              <div id="eval-member-preview" class="member-inline-preview" hidden></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="eval-team">الفريق</label>
+                <select id="eval-team">
+                  <option value="الفريق الأول">الفريق الأول</option>
+                  <option value="الفريق الثاني">الفريق الثاني</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="eval-type">نوع التقييم</label>
+                <select id="eval-type">
+                  <option value="الزي الكشفي">الزي الكشفي</option>
+                  <option value="السلوك والانضباط">السلوك والانضباط</option>
+                  <option value="الأنشطة والمهارات">الأنشطة والمهارات</option>
+                  <option value="الخدمة">الخدمة</option>
+                  <option value="الاعتراف">الاعتراف</option>
+                  <option value="التناول">التناول</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eval-score">الدرجة: <strong id="eval-score-display">10</strong> / 10</label>
+              <div class="score-slider-row">
+                <input type="range" id="eval-score-range" min="0" max="10" step="0.5" value="10" />
+                <input type="number" id="eval-score" min="0" max="10" step="0.5" value="10" class="score-num-input" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eval-notes">ملاحظات / اسم النشاط</label>
+              <input type="text" id="eval-notes" placeholder="اختياري..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btn-eval-submit">حفظ التقييم ومزامنته</button>
+          </form>
+
+          <div class="list-header">
+            <h3>أحدث التقييمات</h3>
+          </div>
+          <div id="recent-evals-list" class="items-list"></div>
+        </section>
+
+        <!-- TAB 3: Leaderboard -->
+        <section id="tab-leaderboard" class="tab-panel" hidden>
+          <div class="section-head">
+            <div>
+              <h2>لوحة الصدارة</h2>
+              <p class="section-sub">مجموع نقاط الحضور والتقييمات</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-leaderboard">
+              رفع للشيت
+            </button>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="تصفية الترتيب">
+            <button type="button" class="seg-btn active" data-lb-filter="الفريق الأول">الأول</button>
+            <button type="button" class="seg-btn" data-lb-filter="الفريق الثاني">الثاني</button>
+            <button type="button" class="seg-btn" data-lb-filter="الكل">الترتيب العام</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="lb-search" placeholder="ابحث بالاسم أو الكود..." />
+          </div>
+
+          <div id="lb-podium" class="podium-row"></div>
+          <div id="lb-list" class="items-list"></div>
+        </section>
+
+        <!-- TAB 4: Members Directory -->
+        <section id="tab-directory" class="tab-panel" hidden>
+          <div class="section-head">
+            <div>
+              <h2>الأعضاء</h2>
+              <p class="section-sub" id="directory-count-sub">إجمالي 0 عضو</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-member">
+              + كشاف جديد
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="dir-search" placeholder="ابحث بالاسم أو الكود أو التليفون..." />
+          </div>
+
+          <div class="filter-chips" id="dir-team-filters">
+            <button type="button" class="chip-btn active" data-dir-team="الكل">الكل</button>
+            <button type="button" class="chip-btn" data-dir-team="الفريق الأول">الفريق الأول</button>
+            <button type="button" class="chip-btn" data-dir-team="الفريق الثاني">الفريق الثاني</button>
+          </div>
+
+          <div id="members-list" class="items-list"></div>
+        </section>
+
+        <!-- TAB 5: More (Sheet + Accounts + Settings) -->
+        <section id="tab-more" class="tab-panel" hidden>
+          <div class="section-head">
+            <div>
+              <h2>المزيد والإدارة</h2>
+              <p class="section-sub">الشيت السحابي، الحسابات، وإعدادات الربط</p>
+            </div>
+          </div>
+
+          <!-- Cloud Sheet Card -->
+          <div class="card more-section" id="card-cloud-sheet" hidden>
+            <div class="more-card-head">
+              <div class="more-icon bg-green">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+              </div>
+              <div>
+                <h3>الشيت السحابي (Google Sheets)</h3>
+                <p>عرض وإدارة قاعدة البيانات مباشرة</p>
+              </div>
+            </div>
+            <div class="sheet-stats-grid">
+              <div class="stat-mini"><span id="stat-members">0</span><small>عضو</small></div>
+              <div class="stat-mini"><span id="stat-attendance">0</span><small>سجل حضور</small></div>
+              <div class="stat-mini"><span id="stat-scores">0</span><small>تقييم</small></div>
+            </div>
+            <div class="btn-row">
+              <a id="link-open-sheet" href="https://docs.google.com/spreadsheets/d/1B4Ho5U0x0TDf36bu7KqxXnMZCnvAiVxzfLthX_ga94c/edit" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح الشيت</a>
+              <button type="button" class="btn btn-secondary" id="btn-copy-sheet-url">نسخ الرابط</button>
+            </div>
+          </div>
+
+          <!-- Accounts Card (Admin Only) -->
+          <div class="card more-section" id="card-accounts" hidden>
+            <div class="more-card-head">
+              <div class="more-icon bg-navy">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div>
+                <h3>إدارة الحسابات</h3>
+                <p>إضافة قادة وتحديد الصلاحيات (كلمات السر مخفية ومشفرة)</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="btn-open-add-user">+ إضافة حساب جديد</button>
+            <div id="users-list" class="items-list compact-list"></div>
+          </div>
+
+          <!-- App & Data Tools -->
+          <div class="card more-section">
+            <div class="more-card-head">
+              <div class="more-icon bg-gold">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              </div>
+              <div>
+                <h3>إعدادات الربط والنسخ الاحتياطي</h3>
+                <p>ربط Google Apps Script وحفظ نسخة احتياطية</p>
+              </div>
+            </div>
+            <div class="action-menu">
+              <button type="button" class="menu-row" id="btn-more-settings">
+                <span>إعدادات الخادم (Apps Script URL)</span>
+                <span class="menu-row-meta" id="settings-mode-badge">محلي</span>
+              </button>
+              <button type="button" class="menu-row" id="btn-more-install" hidden>
+                <span>تثبيت التطبيق على التلفون</span>
+                <span class="menu-row-meta">PWA</span>
+              </button>
+              <button type="button" class="menu-row" id="btn-export-backup">
+                <span>تحميل نسخة احتياطية (JSON)</span>
+                <span class="menu-row-meta">↓</span>
+              </button>
+              <button type="button" class="menu-row" id="btn-more-password">
+                <span>تغيير كلمة السر</span>
+                <span class="menu-row-meta">←</span>
+              </button>
+              <button type="button" class="menu-row menu-row-danger" id="btn-more-logout">
+                <span>تسجيل الخروج</span>
+                <span class="menu-row-meta">←</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-item active" data-tab="attendance" id="nav-attendance">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span>الحضور</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="evaluations" id="nav-evaluations">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>
+          <span>التقييمات</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="leaderboard" id="nav-leaderboard">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+          <span>الصدارة</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="directory" id="nav-directory">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span>الأعضاء</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="more" id="nav-more">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+          <span>المزيد</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- MODAL: QR Camera Scanner -->
+  <div id="modal-scanner" class="modal-backdrop" hidden>
+    <div class="modal-sheet scanner-sheet">
+      <div class="sheet-head">
+        <h3 id="scanner-title">مسح كارت الكشاف (QR)</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-scanner" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="scanner-viewport">
+        <video id="scanner-video" playsinline muted autoplay></video>
+        <canvas id="scanner-canvas" hidden></canvas>
+        <div class="scanner-frame">
+          <span class="corner c-tr"></span>
+          <span class="corner c-tl"></span>
+          <span class="corner c-br"></span>
+          <span class="corner c-bl"></span>
+          <span class="scan-line"></span>
+        </div>
+        <div id="scanner-feedback" class="scanner-feedback" hidden></div>
+      </div>
+      <p id="scanner-status-text" class="scanner-status">وجّه الكاميرا نحو كود QR الموجود على الكارت</p>
+      <div class="scanner-footer-btns">
+        <label class="btn btn-secondary file-btn">
+          اختيار صورة كارت
+          <input type="file" id="scanner-file-input" accept="image/*" capture="environment" hidden />
+        </label>
+        <button type="button" class="btn btn-primary" data-close-modal="modal-scanner">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Member -->
+  <div id="modal-member" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3 id="member-modal-title">إضافة كشاف جديد</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-member" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="member-form" class="sheet-body">
+        <input type="hidden" id="member-edit-code" />
+        <div class="field">
+          <label for="m-name">اسم الكشاف رباعي</label>
+          <input type="text" id="m-name" placeholder="أدخل الاسم رباعياً" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="m-team">الفريق</label>
+            <select id="m-team">
+              <option value="الفريق الأول">الفريق الأول</option>
+              <option value="الفريق الثاني">الفريق الثاني</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-gender">النوع</label>
+            <select id="m-gender">
+              <option value="ذكر">ذكر</option>
+              <option value="أنثى">أنثى</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="m-phone">رقم التليفون</label>
+            <input type="tel" id="m-phone" placeholder="01xxxxxxxxx" inputmode="tel" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="m-birth">تاريخ الميلاد</label>
+            <input type="date" id="m-birth" value="2010-01-01" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="m-stage">المرحلة الدراسية</label>
+            <select id="m-stage">
+              <option value="أولى إعدادي">أولى إعدادي</option>
+              <option value="تانية إعدادي">تانية إعدادي</option>
+              <option value="تالتة إعدادي">تالتة إعدادي</option>
+              <option value="أولى ثانوي">أولى ثانوي</option>
+              <option value="تانية ثانوي">تانية ثانوي</option>
+              <option value="تالتة ثانوي">تالتة ثانوي</option>
+              <option value="جامعة">جامعة</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-dept">الفرقة الكشفية</label>
+            <select id="m-dept">
+              <option value="كشاف">كشاف</option>
+              <option value="متقدم">متقدم</option>
+              <option value="جوال">جوال</option>
+              <option value="مرشدات">مرشدات</option>
+              <option value="جوالات">جوالات</option>
+              <option value="قادة">قادة</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-member-submit">حفظ العضو</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Member QR Card -->
+  <div id="modal-qr-card" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>كارت الكشاف</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-qr-card" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sheet-body qr-card-body">
+        <div class="id-card-preview" id="id-card-preview">
+          <div class="id-card-top">
+            <img src="./icons/emblem-96.png" alt="" class="id-card-logo" />
+            <div>
+              <div class="id-card-org">كشافة أم النور</div>
+              <div class="id-card-team" id="qr-card-team">الفريق الأول</div>
+            </div>
+          </div>
+          <div id="qr-card-graphic" class="qr-graphic"></div>
+          <div class="id-card-name" id="qr-card-name">-</div>
+          <div class="id-card-meta">
+            <span id="qr-card-dept">كشاف</span>
+            <span>•</span>
+            <span id="qr-card-code" dir="ltr">-</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-download-qr-card">تحميل الكارت PNG</button>
+          <button type="button" class="btn btn-secondary" id="btn-edit-from-qr">تعديل البيانات</button>
+        </div>
+        <a id="qr-card-call-btn" class="btn btn-ghost btn-block" href="#" hidden>اتصال برقم التليفون</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit User -->
+  <div id="modal-user" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3 id="user-modal-title">إضافة حساب جديد</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-user" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="user-form" class="sheet-body">
+        <input type="hidden" id="user-edit-mode" value="add" />
+        <div class="field">
+          <label for="u-name">اسم المستخدم</label>
+          <input type="text" id="u-name" placeholder="مثال: ahmed_leader" required />
+        </div>
+        <div class="field">
+          <label for="u-pass" id="u-pass-label">كلمة السر</label>
+          <input type="password" id="u-pass" placeholder="4 أحرف على الأقل" />
+        </div>
+        <div class="field">
+          <label for="u-role">الصلاحية</label>
+          <select id="u-role">
+            <option value="كابتن">كابتن</option>
+            <option value="عضو">عضو</option>
+            <option value="آدمن">آدمن</option>
+          </select>
+        </div>
+        <div class="field" id="u-perms-group">
+          <label>القوائم المتاحة</label>
+          <div class="checks-grid">
+            <label class="check-item"><input type="checkbox" value="تسجيل الحضور" checked /> تسجيل الحضور</label>
+            <label class="check-item"><input type="checkbox" value="التقييمات" checked /> التقييمات</label>
+            <label class="check-item"><input type="checkbox" value="لوحة الصدارة" checked /> لوحة الصدارة</label>
+            <label class="check-item"><input type="checkbox" value="الأعضاء" checked /> الأعضاء</label>
+            <label class="check-item"><input type="checkbox" value="الشيت السحابي" /> الشيت السحابي</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">حفظ الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Change Password -->
+  <div id="modal-password" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>تغيير كلمة السر</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-password" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="password-form" class="sheet-body">
+        <div class="field">
+          <label for="pwd-old">كلمة السر الحالية</label>
+          <input type="password" id="pwd-old" required />
+        </div>
+        <div class="field">
+          <label for="pwd-new1">كلمة السر الجديدة</label>
+          <input type="password" id="pwd-new1" minlength="4" required />
+        </div>
+        <div class="field">
+          <label for="pwd-new2">تأكيد كلمة السر الجديدة</label>
+          <input type="password" id="pwd-new2" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تحديث كلمة السر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Profile Sheet -->
+  <div id="modal-profile" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>الحساب</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-profile" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="profile-summary">
+          <div class="profile-avatar" id="profile-avatar">م</div>
+          <div>
+            <div class="profile-name" id="profile-name">-</div>
+            <div class="profile-role" id="profile-role">-</div>
+          </div>
+        </div>
+        <div class="action-menu">
+          <button type="button" class="menu-row" id="btn-prof-settings"><span>إعدادات الربط السحابي</span><span>←</span></button>
+          <button type="button" class="menu-row" id="btn-prof-pwd"><span>تغيير كلمة السر</span><span>←</span></button>
+          <button type="button" class="menu-row menu-row-danger" id="btn-prof-logout"><span>تسجيل الخروج</span><span>←</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backend Settings -->
+  <div id="modal-settings" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>إعدادات الربط السحابي</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-settings" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="settings-form" class="sheet-body">
+        <p class="settings-help">
+          اربط التطبيق برابط <strong>Google Apps Script Web App</strong> الخاص بشيت الكشافة لتعمل البيانات سحابياً بدون أي مفاتيح سرية داخل التطبيق. أو اترك الحقل فارغاً لاستخدام وضع التجربة المحلي.
+        </p>
+        <div class="field">
+          <label for="setting-api-url">رابط Web App (Apps Script URL)</label>
+          <input type="url" id="setting-api-url" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+        </div>
+        <div id="settings-test-result" class="form-info" hidden></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-test-api">اختبار الاتصال</button>
+          <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-reset-demo">العودة لوضع التجربة وإعادة تعيين البيانات التجريبية</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Dialog -->
+  <div id="modal-confirm" class="modal-backdrop" hidden>
+    <div class="modal-sheet confirm-sheet">
+      <div class="sheet-body">
+        <h3 id="confirm-title">تأكيد</h3>
+        <p id="confirm-message" class="confirm-msg"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-confirm-cancel">إلغاء</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-ok">تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Offline-bundled QR libraries (zero CDN dependency!) -->
+  <script src="./vendor/jsQR.min.js"></script>
+  <script src="./vendor/qrcode.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
