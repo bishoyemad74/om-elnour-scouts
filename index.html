@@ -33,10 +33,16 @@
       </div>
 
       <div class="login-card">
+        <div id="mode-indicator-login" class="mode-banner mode-demo">
+          <span class="mode-dot"></span>
+          <span id="mode-banner-text">وضع التجربة المحلي — بيانات تجريبية آمنة</span>
+          <button type="button" class="link-btn" id="btn-open-settings-login">ربط الشيت</button>
+        </div>
+
         <form id="login-form" autocomplete="on" novalidate>
           <div class="field">
             <label for="login-username">اسم المستخدم</label>
-            <input type="text" id="login-username" name="username" placeholder="أدخل اسم المستخدم" autocomplete="username" required />
+            <input type="text" id="login-username" name="username" placeholder="مثال: admin" autocomplete="username" required />
           </div>
           <div class="field">
             <label for="login-password">كلمة السر</label>
@@ -50,6 +56,14 @@
           <div id="login-error" class="form-error" hidden></div>
           <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">تسجيل الدخول</button>
         </form>
+
+        <div id="demo-credentials-box" class="demo-creds">
+          <div class="demo-creds-title">حسابات التجربة السريعة (اضغط للتعبئة):</div>
+          <div class="demo-creds-chips">
+            <button type="button" class="chip-btn" data-demo-user="admin" data-demo-pass="1234">آدمن (admin / 1234)</button>
+            <button type="button" class="chip-btn" data-demo-user="captain" data-demo-pass="1234">كابتن (captain / 1234)</button>
+          </div>
+        </div>
       </div>
 
       <button type="button" class="install-hint-btn" id="btn-install-login" hidden>
@@ -87,6 +101,12 @@
         </div>
       </header>
 
+      <!-- Subtle Mode Strip (only when in local demo mode or offline) -->
+      <div id="status-strip" class="status-strip" hidden>
+        <span id="status-strip-text"></span>
+        <button type="button" class="status-strip-btn" id="status-strip-action"></button>
+      </div>
+
       <!-- Scrollable Tab Views -->
       <main class="content-area" id="content-area">
 
@@ -99,15 +119,19 @@
             </div>
           </div>
 
+          <!-- Active Sessions Overview -->
           <div id="live-sessions-banner" class="live-sessions-list"></div>
 
+          <!-- Team Segmented Switcher -->
           <div class="segmented" role="tablist" aria-label="اختيار الفريق">
             <button type="button" class="seg-btn active" data-att-team="الفريق الأول">الفريق الأول</button>
             <button type="button" class="seg-btn" data-att-team="الفريق الثاني">الفريق الثاني</button>
           </div>
 
+          <!-- Team Session Card -->
           <div id="session-control-card" class="card session-card"></div>
 
+          <!-- Scan & Manual Input (visible when session active) -->
           <div id="session-scan-area" hidden>
             <div class="scan-actions-row">
               <button type="button" class="btn btn-primary btn-lg scan-main-btn" id="btn-open-att-scanner">
@@ -125,6 +149,7 @@
               <div id="manual-att-preview" class="member-inline-preview" hidden></div>
             </form>
 
+            <!-- Live Scanned Draft List -->
             <div class="list-header">
               <h3>الحاضرون المسجلون <span class="count-badge" id="draft-count-badge">0</span></h3>
               <span class="list-hint" id="draft-team-hint"></span>
@@ -250,12 +275,12 @@
           <div id="members-list" class="items-list"></div>
         </section>
 
-        <!-- TAB 5: More (Sheet + Accounts + Tools) -->
+        <!-- TAB 5: More (Sheet + Accounts + Settings) -->
         <section id="tab-more" class="tab-panel" hidden>
           <div class="section-head">
             <div>
               <h2>المزيد والإدارة</h2>
-              <p class="section-sub">الشيت السحابي، الحسابات، والنسخ الاحتياطي</p>
+              <p class="section-sub">الشيت السحابي، الحسابات، وإعدادات الربط</p>
             </div>
           </div>
 
@@ -303,11 +328,15 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
               </div>
               <div>
-                <h3>الأدوات والحساب</h3>
-                <p>حفظ نسخة احتياطية وإدارة حسابك</p>
+                <h3>إعدادات الربط والنسخ الاحتياطي</h3>
+                <p>ربط Google Apps Script وحفظ نسخة احتياطية</p>
               </div>
             </div>
             <div class="action-menu">
+              <button type="button" class="menu-row" id="btn-more-settings">
+                <span>إعدادات الخادم (Apps Script URL)</span>
+                <span class="menu-row-meta" id="settings-mode-badge">محلي</span>
+              </button>
               <button type="button" class="menu-row" id="btn-more-install" hidden>
                 <span>تثبيت التطبيق على التلفون</span>
                 <span class="menu-row-meta">PWA</span>
@@ -341,7 +370,7 @@
           <span>التقييمات</span>
         </button>
         <button type="button" class="nav-item" data-tab="leaderboard" id="nav-leaderboard">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/></svg>
           <span>الصدارة</span>
         </button>
         <button type="button" class="nav-item" data-tab="directory" id="nav-directory">
@@ -571,10 +600,36 @@
           </div>
         </div>
         <div class="action-menu">
+          <button type="button" class="menu-row" id="btn-prof-settings"><span>إعدادات الربط السحابي</span><span>←</span></button>
           <button type="button" class="menu-row" id="btn-prof-pwd"><span>تغيير كلمة السر</span><span>←</span></button>
           <button type="button" class="menu-row menu-row-danger" id="btn-prof-logout"><span>تسجيل الخروج</span><span>←</span></button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backend Settings -->
+  <div id="modal-settings" class="modal-backdrop" hidden>
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <h3>إعدادات الربط السحابي</h3>
+        <button type="button" class="sheet-close" data-close-modal="modal-settings" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="settings-form" class="sheet-body">
+        <p class="settings-help">
+          اربط التطبيق برابط <strong>Google Apps Script Web App</strong> الخاص بشيت الكشافة لتعمل البيانات سحابياً بدون أي مفاتيح سرية داخل التطبيق. أو اترك الحقل فارغاً لاستخدام وضع التجربة المحلي.
+        </p>
+        <div class="field">
+          <label for="setting-api-url">رابط Web App (Apps Script URL)</label>
+          <input type="url" id="setting-api-url" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+        </div>
+        <div id="settings-test-result" class="form-info" hidden></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-test-api">اختبار الاتصال</button>
+          <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-reset-demo">العودة لوضع التجربة وإعادة تعيين البيانات التجريبية</button>
+      </form>
     </div>
   </div>
 
