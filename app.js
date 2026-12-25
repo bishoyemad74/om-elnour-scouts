@@ -842,7 +842,7 @@
           <div class="session-state-title">${escapeHtml(state.attTeam)} — جلسة مفتوحة</div>
           <div class="session-state-meta">القائد: ${escapeHtml(activeSession.user)} • بدأت: ${escapeHtml(activeSession.startTime)}</div>
         </div>
-        <span class="tag" style="background:#E8F6EF;color:#14784E;border-color:rgba(20,120,78,0.2)">نشطة</span>
+        <span class="tag" style="background:#E9F3EE;color:#1F6E4A;border-color:rgba(31,110,74,0.22)">نشطة</span>
       </div>
       <div class="session-metrics">
         <div class="metric-box">
@@ -1613,66 +1613,87 @@
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Background card
-    ctx.fillStyle = '#FFFFFF';
+    // Background card (warm ivory with burgundy header, beige trim, charcoal grey QR)
+    ctx.fillStyle = '#FFFDF9';
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#133D6D';
-    ctx.fillRect(0, 0, W, 190);
-    ctx.fillStyle = '#C8A035';
-    ctx.fillRect(0, 190, W, 10);
+    ctx.fillStyle = '#6D1A26';
+    ctx.fillRect(0, 0, W, 194);
+    ctx.fillStyle = '#D6C3A5';
+    ctx.fillRect(0, 194, W, 10);
 
-    // Header text
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 40px Tajawal, Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('كشافة أم النور', W / 2, 92);
-    ctx.fillStyle = '#F4D87B';
-    ctx.font = 'bold 26px Tajawal, Arial, sans-serif';
-    ctx.fillText(m.team, W / 2, 142);
+    // Subtle real logo watermark/emblem in header corner
+    const logoImg = new Image();
+    logoImg.src = './icons/logo-256.png';
+    const drawRest = () => {
+      // Header text (balanced next to logo on the right)
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = 'bold 42px Tajawal, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('كشافة أم النور', 260, 96);
+      ctx.fillStyle = '#EADBC6';
+      ctx.font = 'bold 27px Tajawal, Arial, sans-serif';
+      ctx.fillText(m.team, 260, 146);
 
-    // Draw QR matrix directly onto canvas
-    const qr = window.qrcode(0, 'M');
-    qr.addData(String(m.code));
-    qr.make();
-    const count = qr.getModuleCount();
-    const qrSize = 360;
-    const cellSize = qrSize / count;
-    const startX = (W - qrSize) / 2;
-    const startY = 250;
+      // Draw QR matrix directly onto canvas
+      const qr = window.qrcode(0, 'M');
+      qr.addData(String(m.code));
+      qr.make();
+      const count = qr.getModuleCount();
+      const qrSize = 360;
+      const cellSize = qrSize / count;
+      const startX = (W - qrSize) / 2;
+      const startY = 250;
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(startX - 18, startY - 18, qrSize + 36, qrSize + 36);
-    ctx.strokeStyle = '#E2E6EB';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(startX - 18, startY - 18, qrSize + 36, qrSize + 36);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(startX - 18, startY - 18, qrSize + 36, qrSize + 36);
+      ctx.strokeStyle = '#D6C3A5';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(startX - 18, startY - 18, qrSize + 36, qrSize + 36);
 
-    ctx.fillStyle = '#133D6D';
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          ctx.fillRect(
-            startX + c * cellSize,
-            startY + r * cellSize,
-            Math.ceil(cellSize),
-            Math.ceil(cellSize)
-          );
+      ctx.fillStyle = '#434348';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(
+              startX + c * cellSize,
+              startY + r * cellSize,
+              Math.ceil(cellSize),
+              Math.ceil(cellSize)
+            );
+          }
         }
       }
-    }
 
-    // Member info
-    ctx.fillStyle = '#15212E';
-    ctx.font = 'bold 34px Tajawal, Arial, sans-serif';
-    ctx.fillText(m.name, W / 2, 685);
-    ctx.fillStyle = '#5A6877';
-    ctx.font = 'bold 26px Tajawal, Arial, sans-serif';
-    ctx.fillText(`${m.dept}  •  كود: ${m.code}`, W / 2, 740);
+      // Member info
+      ctx.fillStyle = '#232225';
+      ctx.font = 'bold 34px Tajawal, Arial, sans-serif';
+      ctx.fillText(m.name, W / 2, 685);
+      ctx.fillStyle = '#5A585D';
+      ctx.font = 'bold 26px Tajawal, Arial, sans-serif';
+      ctx.fillText(`${m.dept}  •  كود: ${m.code}`, W / 2, 740);
 
-    const a = document.createElement('a');
-    a.download = `scout-${m.code}.png`;
-    a.href = canvas.toDataURL('image/png');
-    a.click();
-    toast('تم تحميل كارت الكشاف بنجاح!', 'success');
+      const a = document.createElement('a');
+      a.download = `scout-${m.code}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      toast('تم تحميل كارت الكشاف بنجاح!', 'success');
+    };
+
+    logoImg.onload = () => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(W - 156, 36, 120, 120, 22);
+      ctx.clip();
+      ctx.drawImage(logoImg, W - 156, 36, 120, 120);
+      ctx.restore();
+      ctx.strokeStyle = '#D6C3A5';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(W - 156, 36, 120, 120, 22);
+      ctx.stroke();
+      drawRest();
+    };
+    logoImg.onerror = drawRest;
   }
 
   /* -------- Tab 5: More (Sheet & Accounts) -------- */
@@ -1698,7 +1719,7 @@
               <div class="item-sub">
                 <span class="tag team1">${escapeHtml(u.role)}</span>
                 <span>${escapeHtml(u.permsLabel || '')}</span>
-                ${u.isHashed ? '<span style="color:#14784E">• مشفر</span>' : '<span style="color:#A66500">• يُشفر عند الدخول</span>'}
+                ${u.isHashed ? '<span style="color:#1F6E4A">• مشفر</span>' : '<span style="color:#945B14">• يُشفر عند الدخول</span>'}
               </div>
             </div>
             <div class="item-right">

@@ -2,7 +2,7 @@
    كشافة أم النور - Service Worker (Offline App Shell)
    ============================================================ */
 
-const CACHE_NAME = 'scout-om-elnour-v2.0.1';
+const CACHE_NAME = 'scout-om-elnour-v3.0.1';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const APP_ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/emblem-96.png',
+  './icons/logo-256.png',
 ];
 
 self.addEventListener('install', (event) => {

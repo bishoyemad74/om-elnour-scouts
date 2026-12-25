@@ -1,41 +1,41 @@
 /* ============================================================
    كشافة أم النور - Mobile-First Design System (Vanilla CSS)
-   Brand palette derived from generated Scout emblem (#133D6D / #C8A035)
+   Brand palette derived from real Scout logo & neckerchief: Burgundy (#6D1A26), Charcoal Grey (#434348), Warm Beige (#F4EFE7 / #D6C3A5)
    ============================================================ */
 
 :root {
-  --navy: #133D6D;
-  --navy-dark: #0C284A;
-  --navy-soft: #EBF2F9;
-  --gold: #C8A035;
-  --gold-dark: #9B791E;
-  --gold-soft: #FBF6E6;
+  --navy: #6D1A26;
+  --navy-dark: #4A0F18;
+  --navy-soft: #F5EBED;
+  --gold: #C9B28F;
+  --gold-dark: #6D5231;
+  --gold-soft: #F2EAE0;
 
-  --bg: #F3F4F2;
-  --surface: #FFFFFF;
-  --surface-alt: #F8F9FA;
-  --border: #E2E6EB;
-  --border-strong: #CBD3DC;
+  --bg: #F4EFE7;
+  --surface: #FFFDF9;
+  --surface-alt: #F2EDE5;
+  --border: #E0D7CA;
+  --border-strong: #C9BEB0;
 
-  --text: #15212E;
-  --text-muted: #5A6877;
-  --text-soft: #7E8B99;
+  --text: #232225;
+  --text-muted: #5A585D;
+  --text-soft: #7A777C;
 
-  --green: #14784E;
-  --green-soft: #E8F6EF;
-  --amber: #A66500;
-  --amber-soft: #FEF5E3;
-  --red: #B82E38;
-  --red-soft: #FCEEEF;
+  --green: #1F6E4A;
+  --green-soft: #E9F3EE;
+  --amber: #945B14;
+  --amber-soft: #F9EFE0;
+  --red: #9E212B;
+  --red-soft: #FBECEE;
 
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 3px rgba(19, 61, 109, 0.06);
-  --shadow-md: 0 6px 20px rgba(19, 61, 109, 0.09);
-  --shadow-lg: 0 -4px 28px rgba(12, 40, 74, 0.14);
+  --shadow-sm: 0 1px 3px rgba(74, 15, 24, 0.06);
+  --shadow-md: 0 6px 20px rgba(74, 15, 24, 0.09);
+  --shadow-lg: 0 -4px 28px rgba(42, 34, 36, 0.14);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -54,7 +54,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: var(--font);
-  background: #E4E8EC;
+  background: #DDD7CE;
   color: var(--text);
   direction: rtl;
   text-align: right;
@@ -83,7 +83,7 @@ button, input, select, textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 40px rgba(12, 40, 74, 0.08);
+  box-shadow: 0 0 40px rgba(42, 34, 36, 0.08);
 }
 
 /* ---------------- Login Screen ---------------- */
@@ -91,7 +91,7 @@ button, input, select, textarea {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 44%, var(--bg) 44.2%);
+  background: linear-gradient(180deg, #6D1A26 0%, #434348 45%, var(--bg) 45.2%);
   padding: calc(var(--safe-top) + 36px) 20px calc(var(--safe-bottom) + 28px);
 }
 
@@ -102,13 +102,13 @@ button, input, select, textarea {
 }
 
 .login-emblem-wrap {
-  width: 88px;
-  height: 88px;
+  width: 118px;
+  height: 118px;
   margin: 0 auto 14px;
-  border-radius: 22px;
+  border-radius: 26px;
   overflow: hidden;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-  border: 2px solid rgba(200, 160, 53, 0.55);
+  border: 2px solid rgba(214, 195, 165, 0.72);
 }
 
 .login-emblem {
@@ -152,13 +152,13 @@ button, input, select, textarea {
 .mode-banner.mode-demo {
   background: var(--gold-soft);
   color: var(--gold-dark);
-  border: 1px solid rgba(200, 160, 53, 0.35);
+  border: 1px solid rgba(182, 152, 108, 0.35);
 }
 
 .mode-banner.mode-cloud {
   background: var(--green-soft);
   color: var(--green);
-  border: 1px solid rgba(20, 120, 78, 0.25);
+  border: 1px solid rgba(31, 110, 74, 0.25);
 }
 
 .mode-dot {
@@ -238,7 +238,8 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 2px 12px rgba(12, 40, 74, 0.2);
+  border-bottom: 2px solid #D6C3A5;
+  box-shadow: 0 2px 12px rgba(42, 34, 36, 0.18);
 }
 
 .topbar-brand {
@@ -253,7 +254,7 @@ button, input, select, textarea {
   height: 38px;
   border-radius: 10px;
   object-fit: cover;
-  border: 1.5px solid rgba(200, 160, 53, 0.6);
+  border: 1.5px solid rgba(214, 195, 165, 0.75);
   flex-shrink: 0;
 }
 
@@ -284,11 +285,11 @@ button, input, select, textarea {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4CE09B;
+  background: #5FD99D;
 }
 
 .conn-dot.offline {
-  background: #FFB84D;
+  background: #E8B86A;
 }
 
 .conn-dot.demo {
@@ -329,7 +330,7 @@ button, input, select, textarea {
   padding: 0 10px;
   gap: 5px;
   background: var(--gold);
-  color: #161E27;
+  color: #2B241D;
   font-weight: 800;
   font-size: 13px;
 }
@@ -341,9 +342,10 @@ button, input, select, textarea {
   gap: 10px;
   padding: 8px 16px;
   font-size: 12.5px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  border-bottom: 1px solid rgba(166, 101, 0, 0.18);
+  font-weight: 500;
+  background: #F2E6D5;
+  color: #6B3F0B;
+  border-bottom: 1px solid rgba(107, 63, 11, 0.22);
 }
 
 .status-strip-btn {
@@ -451,7 +453,7 @@ select {
 
 input:focus, select:focus {
   border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(19, 61, 109, 0.12);
+  box-shadow: 0 0 0 3px rgba(74, 15, 24, 0.12);
 }
 
 .input-with-action {
@@ -572,13 +574,13 @@ input:focus, select:focus {
 .btn-secondary {
   background: var(--navy-soft);
   color: var(--navy);
-  border-color: rgba(19, 61, 109, 0.15);
+  border-color: rgba(74, 15, 24, 0.15);
 }
 
 .btn-danger {
   background: var(--red-soft);
   color: var(--red);
-  border-color: rgba(184, 46, 56, 0.22);
+  border-color: rgba(158, 33, 43, 0.22);
 }
 
 .btn-ghost {
@@ -592,7 +594,7 @@ input:focus, select:focus {
   padding: 0;
   background: var(--gold-soft);
   color: var(--gold-dark);
-  border-color: rgba(200, 160, 53, 0.4);
+  border-color: rgba(182, 152, 108, 0.4);
   flex-shrink: 0;
 }
 
@@ -610,7 +612,7 @@ input:focus, select:focus {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 4px;
-  background: #E7ECEF;
+  background: #E6DFD5;
   padding: 4px;
   border-radius: var(--radius-md);
   margin-bottom: 14px;
@@ -631,7 +633,7 @@ input:focus, select:focus {
 .seg-btn.active {
   background: var(--surface);
   color: var(--navy);
-  box-shadow: 0 2px 6px rgba(19, 61, 109, 0.1);
+  box-shadow: 0 2px 6px rgba(74, 15, 24, 0.1);
 }
 
 .filter-chips {
@@ -697,7 +699,7 @@ input:focus, select:focus {
   border-radius: var(--radius-sm);
   background: var(--green-soft);
   color: var(--green);
-  border: 1px solid rgba(20, 120, 78, 0.22);
+  border: 1px solid rgba(31, 110, 74, 0.22);
   font-size: 13px;
 }
 
@@ -713,15 +715,15 @@ input:focus, select:focus {
   height: 8px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 0 rgba(20, 120, 78, 0.5);
+  box-shadow: 0 0 0 0 rgba(31, 110, 74, 0.5);
   animation: pulse 1.8s infinite;
   flex-shrink: 0;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(20, 120, 78, 0.5); }
-  70% { box-shadow: 0 0 0 7px rgba(20, 120, 78, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(20, 120, 78, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(31, 110, 74, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(31, 110, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 110, 74, 0); }
 }
 
 .session-card-head {
@@ -782,8 +784,8 @@ input:focus, select:focus {
 
 .scan-main-btn {
   width: 100%;
-  background: linear-gradient(135deg, var(--navy) 0%, #1C5491 100%);
-  box-shadow: 0 8px 18px rgba(19, 61, 109, 0.2);
+  background: linear-gradient(135deg, #6D1A26 0%, #434348 100%);
+  box-shadow: 0 8px 18px rgba(74, 15, 24, 0.2);
 }
 
 .manual-box label {
@@ -945,19 +947,19 @@ input:focus, select:focus {
 .tag.visitor {
   background: var(--amber-soft);
   color: var(--amber);
-  border-color: rgba(166, 101, 0, 0.2);
+  border-color: rgba(148, 91, 20, 0.2);
 }
 
 .tag.team1 {
   background: var(--navy-soft);
   color: var(--navy);
-  border-color: rgba(19, 61, 109, 0.14);
+  border-color: rgba(74, 15, 24, 0.14);
 }
 
 .tag.team2 {
-  background: var(--gold-soft);
-  color: var(--gold-dark);
-  border-color: rgba(200, 160, 53, 0.25);
+  background: #ECECEE;
+  color: #434348;
+  border-color: rgba(67, 67, 72, 0.2);
 }
 
 .remove-btn {
@@ -1036,8 +1038,8 @@ input:focus, select:focus {
 }
 
 .podium-card.rank-1 {
-  background: linear-gradient(180deg, #FDF8E8 0%, #FFFFFF 100%);
-  border-color: rgba(200, 160, 53, 0.45);
+  background: linear-gradient(180deg, #F5ECDC 0%, #FFFDF9 100%);
+  border-color: rgba(182, 152, 108, 0.45);
   padding-top: 16px;
   padding-bottom: 14px;
 }
@@ -1054,20 +1056,21 @@ input:focus, select:focus {
   font-size: 14px;
 }
 
-.rank-1 .podium-medal { background: #C8A035; color: #FFFFFF; }
-.rank-2 .podium-medal { background: #8A96A3; color: #FFFFFF; }
-.rank-3 .podium-medal { background: #B0764B; color: #FFFFFF; }
+.rank-1 .podium-medal { background: #B38D39; color: #FFFFFF; }
+.rank-2 .podium-medal { background: #5B5D63; color: #FFFFFF; }
+.rank-3 .podium-medal { background: #9C7A5B; color: #FFFFFF; }
 
 .podium-name {
   font-size: 13px;
   font-weight: 700;
   color: var(--text);
-  line-height: 1.25;
+  line-height: 1.48;
+  padding-top: 2px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 32px;
+  min-height: 38px;
 }
 
 .podium-pts {
@@ -1216,7 +1219,7 @@ input:focus, select:focus {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  box-shadow: 0 -4px 18px rgba(12, 40, 74, 0.06);
+  box-shadow: 0 -4px 18px rgba(42, 34, 36, 0.06);
 }
 
 .nav-item {
@@ -1260,7 +1263,7 @@ input:focus, select:focus {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(12, 26, 44, 0.56);
+  background: rgba(35, 34, 37, 0.56);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1324,7 +1327,7 @@ input:focus, select:focus {
 
 /* ---------------- Scanner Sheet ---------------- */
 .scanner-sheet {
-  background: #0E1722;
+  background: #2C2C30;
   color: #FFFFFF;
 }
 
@@ -1342,7 +1345,7 @@ input:focus, select:focus {
   width: 100%;
   aspect-ratio: 1 / 1;
   max-height: 55dvh;
-  background: #05090E;
+  background: #1C1C1F;
   overflow: hidden;
 }
 
@@ -1393,7 +1396,7 @@ input:focus, select:focus {
   right: 14px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: rgba(20, 120, 78, 0.94);
+  background: rgba(31, 110, 74, 0.94);
   color: #FFFFFF;
   font-weight: 700;
   font-size: 14px;
@@ -1401,11 +1404,11 @@ input:focus, select:focus {
 }
 
 .scanner-feedback.warn {
-  background: rgba(166, 101, 0, 0.94);
+  background: rgba(148, 91, 20, 0.94);
 }
 
 .scanner-feedback.err {
-  background: rgba(184, 46, 56, 0.94);
+  background: rgba(158, 33, 43, 0.94);
 }
 
 .scanner-status {
@@ -1438,7 +1441,7 @@ input:focus, select:focus {
 }
 
 .id-card-preview {
-  background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 84px, #FFFFFF 84px, #FFFFFF 100%);
+  background: linear-gradient(180deg, #6D1A26 0%, #6D1A26 86px, #FFFDF9 86px, #FFFDF9 100%);
   border-radius: 18px;
   border: 1.5px solid var(--border-strong);
   overflow: hidden;
@@ -1461,7 +1464,7 @@ input:focus, select:focus {
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  border: 1.5px solid rgba(200, 160, 53, 0.7);
+  border: 1.5px solid rgba(214, 195, 165, 0.85);
 }
 
 .id-card-org {
@@ -1471,7 +1474,7 @@ input:focus, select:focus {
 
 .id-card-team {
   font-size: 12.5px;
-  color: #F4D87B;
+  color: #EADBC6;
   font-weight: 700;
 }
 
@@ -1609,7 +1612,7 @@ input:focus, select:focus {
   font-weight: 700;
   color: #FFFFFF;
   background: var(--navy-dark);
-  box-shadow: 0 8px 20px rgba(12, 40, 74, 0.25);
+  box-shadow: 0 8px 20px rgba(42, 34, 36, 0.25);
   animation: toastIn 0.2s ease;
   text-align: center;
 }
